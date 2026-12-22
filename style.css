@@ -71,6 +71,12 @@ a{color:inherit}
 .brand-word{font-family:var(--font-mono); font-weight:500; font-size:12px; letter-spacing:.17em; color:var(--ink-2)}
 .topbar-rule{flex:1; height:1px; background:var(--rule); opacity:.9}
 .topbar-mark{display:inline-flex; width:28px; height:28px}
+.nav-contact{display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 15px; border-radius:999px; background:var(--ink); color:var(--cream); text-decoration:none; white-space:nowrap; font-family:var(--font-display); font-weight:700; font-size:13.5px; letter-spacing:-.005em; transition:background-color .2s ease;}
+.nav-contact .arr{color:var(--orange-hi); font-weight:700; transition:transform .2s ease}
+@media (hover:hover){.nav-contact:hover{background:#000} .nav-contact:hover .arr{transform:translateX(3px)}}
+@media (max-width:719px){.nav-contact{min-height:36px; padding:0 12px; font-size:12.5px; gap:5px}}
+@media (max-width:359px){.nav-contact-ko{display:none}}
+
 .topbar-mark svg{width:100%; height:100%; display:block}
 .hero{position:relative; z-index:1; border-bottom:1px solid var(--rule-2)}
 .hero-in{
