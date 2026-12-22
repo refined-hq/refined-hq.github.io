@@ -236,6 +236,7 @@ input:user-invalid, select:user-invalid, textarea:user-invalid{border-color:var(
 .foot-links{display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px}
 .foot-links a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule-2); padding-bottom:1px; min-height:20px}
 .foot-links a:hover{border-bottom-color:var(--orange)}
+.foot-brandline{margin:0; flex-basis:100%; font-size:12px; line-height:1.5; color:var(--ink-3)}
 .foot-copy{margin:0}
 
 @media (max-width:959px){
