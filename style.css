@@ -1,4 +1,3 @@
-/* Refined HQ — v10 warm-cream editorial hub (pure CSS, no framework) */
 
 @font-face{
   font-family:'Plus Jakarta Sans';
@@ -66,8 +65,6 @@ a{color:inherit}
   font-weight:600; text-decoration:none; transition:top .18s ease;
 }
 .skip:focus{top:12px}
-
-/* ---------- top bar ---------- */
 .topbar{position:relative; z-index:2}
 .topbar-in{display:flex; align-items:center; gap:16px; height:64px; border-bottom:1px solid var(--rule-2)}
 .brand{display:inline-flex; align-items:center; min-height:44px; text-decoration:none}
@@ -75,8 +72,6 @@ a{color:inherit}
 .topbar-rule{flex:1; height:1px; background:var(--rule); opacity:.9}
 .topbar-mark{display:inline-flex; width:28px; height:28px}
 .topbar-mark svg{width:100%; height:100%; display:block}
-
-/* ---------- hero ---------- */
 .hero{position:relative; z-index:1; border-bottom:1px solid var(--rule-2)}
 .hero-in{
   position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
@@ -103,8 +98,6 @@ h1 .stop{
 }
 .hero-sym{width:clamp(120px,17vw,220px); line-height:0; filter:drop-shadow(0 18px 26px rgba(219,90,16,.16))}
 .hero-sym svg{width:100%; height:auto; display:block}
-
-/* ---------- bento ---------- */
 .bento{
   display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px;
   padding-top:clamp(20px,3vw,34px);
@@ -131,8 +124,6 @@ h1 .stop{
   background:var(--orange); color:var(--ink); font-weight:700; letter-spacing:.14em;
   padding:4px 10px; border-radius:6px;
 }
-
-/* pinned */
 .pinned{grid-column:1/-1; border:2px solid var(--orange); background:rgba(255,255,255,.72); padding:clamp(22px,2.6vw,34px)}
 .pin-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:clamp(12px,1.4vw,18px)}
 .pin-main{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 40px; align-items:center}
@@ -159,14 +150,10 @@ h1 .stop{
   border-bottom:2px solid var(--orange); padding-bottom:2px; transition:border-color .2s ease;
 }
 .tlink .arr{color:var(--orange-md); font-size:14px; line-height:1}
-
-/* small cards */
 .card.small{grid-column:span 4; display:flex; flex-direction:column}
 .card.small h2{margin:0 0 8px; font-family:var(--font-display); font-weight:800; font-size:clamp(20px,1.7vw,24px); letter-spacing:-.02em; line-height:1.18}
 .card.small .desc{margin:0 0 14px; font-size:15px; color:var(--ink-3); flex:1}
 .card.small .desc strong{color:var(--ink); font-weight:600}
-
-/* notes */
 .notes{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(20px,3vw,44px); align-items:start}
 .notes h2{margin:0; font-family:var(--font-display); font-weight:700; font-size:clamp(22px,2.1vw,28px); line-height:1.16; letter-spacing:-.02em}
 .notes-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.2vw,28px)}
@@ -174,8 +161,6 @@ h1 .stop{
 .note-no{margin:0 0 10px; font-family:var(--font-mono); font-weight:500; font-size:11px; letter-spacing:.17em; color:var(--ink-3)}
 .note h3{margin:0 0 8px; font-family:var(--font-display); font-weight:700; font-size:17px; letter-spacing:-.012em; line-height:1.28}
 .note p{margin:0; font-size:14.5px; color:var(--ink-3); line-height:1.58}
-
-/* ---------- footer ---------- */
 .foot{border-top:1px solid var(--rule-2); margin-top:clamp(40px,6vw,88px); padding-top:24px; padding-bottom:40px}
 .foot-in{display:flex; align-items:center; flex-wrap:wrap; gap:14px 18px}
 .foot-label{margin:0; font-family:var(--font-mono); font-weight:500; font-size:11px; letter-spacing:.17em; color:var(--ink-2)}
@@ -194,8 +179,6 @@ h1 .stop{
 .foot-biz p{margin:0}
 .foot-biz a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule-2)}
 .foot-biz a:hover{border-bottom-color:var(--orange)}
-
-/* ---------- responsive ---------- */
 @media (max-width:1023px){
   .card.small{grid-column:span 6}
   .notes{grid-template-columns:1fr}
