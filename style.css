@@ -183,6 +183,7 @@ h1 .stop{
 .foot-contact a:hover{border-bottom-color:var(--ink)}
 .foot-biz{margin-top:16px; padding-top:14px; border-top:1px solid var(--rule); font-size:12.5px; line-height:1.6; color:var(--ink-3)}
 .foot-biz p{margin:0}
+.foot-biz .foot-brandline{color:var(--ink-2)}
 .foot-biz a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule-2)}
 .foot-biz a:hover{border-bottom-color:var(--orange)}
 @media (max-width:1023px){
