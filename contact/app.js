@@ -40,7 +40,8 @@
       again: 'Send another message',
       noscript: "JavaScript is off — submitting will open a Google confirmation page.",
       terms: 'Terms',
-      home: 'Home'
+      home: 'Home',
+      brandline: 'Refined HQ (리파인드) · 503, 90-24 Gangnam-daero 6-gil, Seocho-gu, Seoul, Republic of Korea'
     },
     ko: {
       title: '문의하기 — Refined HQ',
@@ -79,7 +80,8 @@
       again: '다시 문의하기',
       noscript: '자바스크립트가 꺼져 있어요. 전송하면 Google 확인 페이지로 이동합니다.',
       terms: '이용약관',
-      home: '홈'
+      home: '홈',
+      brandline: '리파인드 (Refined HQ) · 서울특별시 서초구 강남대로6길 90-24, 503호(양재동)'
     }
   };
 
