@@ -4,14 +4,14 @@
 
   var I18N = {
     en: {
-      title: 'Contact — Refined HQ',
-      desc: 'Contact Refined HQ — Korean or English. One form for Launch Leak Check audits, global distribution, brand partnerships and B2B work. Replies by email.',
+      title: 'Contact — Refined Studio (리파인드)',
+      desc: 'Contact Refined Studio (리파인드 · Refined HQ) — Korean or English. Free sample requests for a store lookbook or cafe cost sheet, Launch Leak Check audits, global distribution, brand partnerships and B2B work. Replies by email.',
       skip: 'Skip to content',
       langAria: 'Language / 언어',
-      eyebrow: 'REFINED HQ · CONTACT',
+      eyebrow: 'REFINED STUDIO (리파인드) · CONTACT',
       h1a: 'Tell us what',
       h1b: 'you need',
-      sub: 'One form for audits, partnerships and B2B work. Korean or English — we reply by email.',
+      sub: 'One form for store lookbooks, cafe cost sheets, audits, partnerships and B2B work — by Refined Studio (리파인드). Korean or English — we reply by email.',
       nextTitle: 'What happens next',
       s1t: 'Send the form',
       s1p: 'Pick a topic and tell us what you need. Name and company are optional.',
@@ -29,6 +29,7 @@
       phName: 'Jane Doe · Acme Inc.',
       lEmail: 'Email',
       lTopic: 'Topic',
+      sampleNote: 'Free sample (store lookbook · cafe cost sheet): after sending this form, email your photos or recipe sheet to refinedhq.official@gmail.com.',
       lMessage: 'Message',
       phMessage: 'Briefly, what do you need?',
       submit: 'Send message',
@@ -41,17 +42,17 @@
       noscript: "JavaScript is off — submitting will open a Google confirmation page.",
       terms: 'Terms',
       home: 'Home',
-      brandline: 'Refined HQ (리파인드) · 503, 90-24 Gangnam-daero 6-gil, Seocho-gu, Seoul, Republic of Korea'
+      brandline: 'Refined Studio (Refined HQ) · 503, 90-24 Gangnam-daero 6-gil, Seocho-gu, Seoul, Republic of Korea'
     },
     ko: {
-      title: '문의하기 — Refined HQ',
-      desc: 'Refined HQ 통합 문의폼 — 한국어·English 모두 가능. Launch Leak Check 점검, 해외 유통·브랜드 제휴, 크몽·B2B 리테이너 문의를 이메일로 답변드립니다.',
+      title: '문의하기 — Refined Studio (리파인드)',
+      desc: 'Refined Studio(리파인드 · Refined HQ) 통합 문의폼 — 매장 룩북·카페 원가표 무료 샘플 신청, Launch Leak Check 점검, 해외 유통·브랜드 제휴, 크몽·B2B 리테이너 문의를 이메일로 답변드립니다.',
       skip: '본문으로 건너뛰기',
       langAria: '언어 선택',
-      eyebrow: 'REFINED HQ · CONTACT',
+      eyebrow: 'REFINED STUDIO(리파인드) · CONTACT',
       h1a: '무엇이든',
       h1b: '문의하세요',
-      sub: '점검·제휴·B2B까지, 이 폼 하나로. 한국어와 English 모두 가능하며 이메일로 답변드립니다.',
+      sub: '매장 룩북·카페 원가표부터 점검·제휴·B2B까지, 리파인드(Refined Studio)가 이 폼 하나로. 한국어와 English 모두 가능하며 이메일로 답변드립니다.',
       nextTitle: '진행 순서',
       s1t: '문의 보내기',
       s1p: '주제를 고르고 필요한 내용을 적어 주세요. 이름·회사는 선택이에요.',
@@ -69,6 +70,7 @@
       phName: '홍길동 · 회사명',
       lEmail: '이메일',
       lTopic: '주제',
+      sampleNote: '무료 샘플(매장 룩북·카페 원가표) 신청 시 사진·레시피는 refinedhq.official@gmail.com으로 보내주세요.',
       lMessage: '메시지',
       phMessage: '무엇이 필요하신지 간단히 적어 주세요.',
       submit: '문의 보내기',
@@ -81,7 +83,7 @@
       noscript: '자바스크립트가 꺼져 있어요. 전송하면 Google 확인 페이지로 이동합니다.',
       terms: '이용약관',
       home: '홈',
-      brandline: '리파인드 (Refined HQ) · 서울특별시 서초구 강남대로6길 90-24, 503호(양재동)'
+      brandline: '리파인드 (Refined Studio · Refined HQ) · 서울특별시 서초구 강남대로6길 90-24, 503호(양재동)'
     }
   };
 
