@@ -206,6 +206,7 @@ input:user-invalid, select:user-invalid, textarea:user-invalid{border-color:var(
 .submit:disabled{opacity:.62; cursor:default}
 .submit.again{margin-top:22px}
 .form-note{margin:12px 0 0; font-size:12.5px; color:var(--ink-3); text-align:center}
+.form-hint{margin:8px 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-3); word-break:keep-all}
 .form-error{margin:10px 0 0; font-size:13.5px; color:var(--danger); text-align:center}
 
 .success{text-align:center; padding:clamp(14px,2vw,26px) 4px clamp(8px,1.4vw,16px)}
