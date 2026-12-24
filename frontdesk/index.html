@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-second demo — After-hours phone assistant for plumbing & HVAC | Refined HQ</title>
+<meta name="description" content="A free scripted 30-second browser demo: an AI after-hours phone assistant answers an 11:07 pm water-heater call in Phoenix, collects the details and previews the summary the owner or on-call tech receives. No signup, no form, no analytics or cookies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F37021'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='800' fill='%23FFFDF8'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBF5EB; --paper-2:#F6EDDD; --card:#FFFDF8; --ink:#201B14; --muted:#6C6253;
+    --line:#E6DAC5; --line-2:#D9CBB2; --accent:#F37021; --accent-dark:#B44B0C; --accent-soft:#FDE7D7;
+    --ok:#1E7A4C; --ok-soft:#E3F2E8; --urgent:#A6380A; --urgent-soft:#FCE2D3; --btn:#B44B0C; --btn-hover:#9A3F08;
+    --radius:22px; --shadow:0 1px 0 rgba(32,27,20,.04), 0 18px 42px -22px rgba(80,50,15,.28);
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+  }
+  *{box-sizing:border-box}
+  .sr-only{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  a{color:inherit}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff; padding:10px 14px; border-radius:0 0 10px 0; z-index:50}
+  .skip:focus{left:0}
+
+  /* ---------- header ---------- */
+  header.top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0 10px}
+  .brand{display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.01em}
+  .brand .mark{width:32px; height:32px; border-radius:9px; background:var(--accent); color:#FFFDF8; display:grid; place-items:center; font-size:19px; font-weight:800; line-height:1}
+  .brand .sub{font-weight:500; color:var(--muted); font-size:14px}
+  .brand .sep{color:var(--line-2); font-weight:400}
+  .pill{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line-2); background:var(--card); padding:7px 13px; border-radius:999px; font-size:13px; font-weight:650; white-space:nowrap}
+  .pill i{width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 26px; max-width:880px}
+  .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:750; color:var(--accent-dark); margin:0 0 14px}
+  h1{font-size:clamp(34px, 5.3vw, 62px); line-height:1.04; letter-spacing:-.035em; font-weight:820; margin:0 0 18px}
+  h1 .hl{position:relative; white-space:nowrap}
+  h1 .hl:after{content:""; position:absolute; left:0; right:0; bottom:.06em; height:.14em; background:var(--accent-soft); z-index:-1; border-radius:4px}
+  .lede{font-size:clamp(16px, 1.55vw, 19px); color:var(--muted); max-width:680px; margin:0 0 26px}
+  .lede strong{color:var(--ink); font-weight:700}
+  .cta-row{display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; margin-bottom:22px}
+  .btn{appearance:none; border:1px solid transparent; font:inherit; font-weight:750; cursor:pointer; border-radius:999px; padding:15px 26px; display:inline-flex; align-items:center; gap:10px; transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+  .btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+  .btn.primary{background:var(--btn); color:#fff; box-shadow:0 12px 24px -12px rgba(180,75,12,.65)}
+  .btn.primary:hover{transform:translateY(-1px); background:var(--btn-hover); box-shadow:0 16px 30px -14px rgba(180,75,12,.7)}
+  .btn.ghost{background:var(--card); border-color:var(--line-2); color:var(--ink)}
+  .btn.ghost:hover{background:#fff}
+  .btn svg{flex:none}
+  .toggle{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); cursor:pointer; user-select:none}
+  .toggle input{width:17px; height:17px; accent-color:var(--accent)}
+  .facts{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; color:var(--muted)}
+  .facts li{display:flex; align-items:center; gap:7px}
+  .facts li:before{content:""; width:5px; height:5px; border-radius:50%; background:var(--line-2); display:inline-block}
+  .facts li:first-child:before{background:var(--accent)}
+
+  /* ---------- stage ---------- */
+  .stage{margin:8px 0 40px}
+  .stage-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; margin-bottom:10px}
+  .controls{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px}
+  .chipbtn{font:inherit; font-size:12.5px; font-weight:700; border:1px solid var(--line-2); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer}
+  .chipbtn:hover{background:#fff}
+  .chipbtn:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+  .chipbtn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-dark)}
+  .mail-preview{border:1px solid var(--line-2); background:#fff; border-radius:14px; padding:11px 12px; margin-bottom:10px}
+  .m-progress{display:none; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; padding:8px 12px; border:1px solid var(--line-2); border-radius:999px; background:var(--card); font-size:12px; font-weight:700; color:var(--ink)}
+  .m-progress span{font-weight:600; color:var(--muted)}
+  .summary-cta{margin-top:10px}
+  .btn.small{padding:9px 16px; font-size:13px}
+  .mail-placeholder{margin:0; font-size:12.5px; color:var(--muted); font-style:italic}
+  .mail-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:750; color:var(--muted)}
+  .mail-subj{font-size:12.5px; font-weight:750; margin-bottom:5px}
+  .mail-body{font-size:12.5px; line-height:1.5; color:var(--ink)}
+  .sms-label{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:750; color:var(--muted)}
+  .clock{font-variant-numeric:tabular-nums; font-weight:800; font-size:20px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:6px}
+  .clock small{font-weight:600; color:var(--muted); font-size:13px; letter-spacing:0}
+  .steps{display:flex; flex-wrap:wrap; gap:7px}
+  .step{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:650; color:var(--muted); background:var(--card); border:1px solid var(--line); padding:6px 11px; border-radius:999px; transition:all .25s ease}
+  .step:before{content:""; width:7px; height:7px; border-radius:50%; background:var(--line-2); transition:background .25s ease}
+  .step.done{color:var(--ink); border-color:var(--line-2); background:#fff}
+  .step.done:before{background:var(--ok)}
+
+  .grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr); gap:18px; align-items:start}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .call{padding:20px 20px 16px; display:flex; flex-direction:column; min-height:520px}
+  .call-head{display:flex; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px dashed var(--line)}
+  .ico{width:44px; height:44px; border-radius:14px; background:var(--accent-soft); color:var(--accent-dark); display:grid; place-items:center; flex:none}
+  .call-title{font-weight:800; font-size:16.5px; letter-spacing:-.01em}
+  .call-sub{font-size:13px; color:var(--muted); margin-top:1px}
+  .live{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--urgent); background:var(--urgent-soft); padding:5px 10px; border-radius:999px; white-space:nowrap}
+  .live i{width:7px; height:7px; border-radius:50%; background:var(--urgent); animation:pulse 1.1s infinite}
+  .live.done{color:var(--ok); background:var(--ok-soft)}
+  .live.done i{background:var(--ok); animation:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .wave{display:flex; align-items:center; gap:3px; height:30px; padding:8px 2px 0; opacity:.35; transition:opacity .2s ease}
+  .wave.on{opacity:1}
+  .wave span{display:block; width:3px; border-radius:3px; background:var(--accent); height:5px; transition:height .18s ease}
+  .wave.on span{animation:bar .7s ease-in-out infinite alternate}
+  .wave.caller span{background:var(--line-2)}
+  @keyframes bar{from{height:4px}to{height:22px}}
+
+  .transcript{list-style:none; margin:6px 0 0; padding:2px 4px 2px 0; flex:1; display:flex; flex-direction:column; gap:9px; overflow-y:auto; max-height:430px; scrollbar-width:thin}
+  .line{display:flex; flex-direction:column; max-width:92%; animation:rise .28s ease both}
+  .line.caller{align-self:flex-end; align-items:flex-end}
+  .line .who{font-size:11px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 6px 3px}
+  .line.ai .who{color:var(--accent-dark)}
+  .bubble{margin:0; padding:10px 14px; border-radius:16px; font-size:14.5px; line-height:1.45; background:var(--paper-2); border:1px solid var(--line); border-top-left-radius:5px; white-space:pre-wrap}
+  .line.caller .bubble{background:#fff; border-top-left-radius:16px; border-top-right-radius:5px; border-color:var(--line-2)}
+  .bubble .caret{display:inline-block; width:7px; height:1.05em; vertical-align:-.15em; background:var(--accent); margin-left:2px; animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .call-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding-top:11px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--muted); min-height:30px}
+  .speaker{display:inline-flex; align-items:center; gap:7px; font-weight:650; color:var(--ink)}
+  .speaker i{width:8px; height:8px; border-radius:50%; background:var(--line-2); display:inline-block}
+  .speaker.ai i{background:var(--accent)}
+  .speaker.caller i{background:var(--ink)}
+
+  .side{display:flex; flex-direction:column; gap:14px}
+  .summary{padding:18px 18px 16px}
+  .card-k{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:750; color:var(--muted); margin-bottom:10px}
+  .tag{font-size:10.5px; letter-spacing:.04em; border:1px solid var(--line-2); border-radius:999px; padding:3px 8px; color:var(--muted); font-weight:700; text-transform:none; white-space:nowrap}
+  .tag.urgent{color:var(--urgent); border-color:#F1C4AA; background:var(--urgent-soft)}
+  .fields{margin:0; display:flex; flex-direction:column}
+  .fields .row{display:grid; grid-template-columns:92px 1fr; gap:10px; padding:8px 0; border-top:1px dashed var(--line); align-items:start; transition:opacity .25s ease}
+  .fields .row:first-child{border-top:0}
+  .fields dt{font-size:11.5px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-top:2px}
+  .fields dd{margin:0; font-size:14px; font-weight:600; min-height:21px; color:#9a907f}
+  .fields .row.filled dd{color:var(--ink); animation:rise .25s ease both}
+  .fields .row.filled dd.urgent-text{color:var(--urgent)}
+  .fields .row:last-child{border-bottom:0}
+
+  .sms{padding:16px 18px 18px}
+  .phone{margin-top:2px; border:1px solid var(--line-2); background:#fff; border-radius:18px; overflow:hidden}
+  .phone-top{display:flex; align-items:center; justify-content:space-between; padding:9px 12px; background:var(--paper-2); border-bottom:1px solid var(--line); font-size:11.5px; color:var(--muted); font-weight:650}
+  .msg{padding:12px 12px 8px; display:flex; flex-direction:column; gap:8px; min-height:112px}
+  .sms-placeholder{margin:auto 0; padding:10px 2px; font-size:12.5px; color:var(--muted); font-style:italic; line-height:1.45}
+  .bubble-sms{display:none; align-self:flex-start; max-width:96%; background:var(--paper-2); border:1px solid var(--line); border-radius:15px 15px 15px 5px; padding:10px 12px; font-size:13px; line-height:1.45; white-space:pre-line}
+  .bubble-sms.show{display:block; animation:rise .35s ease both}
+  .bubble-sms b{font-weight:800}
+  .sms-note{padding:0 12px 11px; font-size:11px; color:var(--muted)}
+
+  .done-card{padding:26px 26px 22px; margin-top:16px}
+  .done-card h2{font-size:clamp(24px, 3vw, 34px); letter-spacing:-.03em; line-height:1.1; margin:0 0 8px}
+  .done-card p.sub{margin:0 0 18px; color:var(--muted); max-width:640px}
+  .stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 18px; list-style:none; padding:0}
+  .stats li{border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:var(--paper)}
+  .stats b{display:block; font-size:20px; letter-spacing:-.02em; font-weight:820}
+  .stats span{font-size:12.5px; color:var(--muted)}
+  .done-card .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .hint{font-size:13px; color:var(--muted)}
+
+  /* ---------- notes ---------- */
+  .notes{border-top:1px solid var(--line); padding:34px 0 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .note h3{font-size:15px; margin:0 0 6px; letter-spacing:-.01em}
+  .note p{margin:0; font-size:13.5px; color:var(--muted)}
+  .note .n{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent-dark); font-weight:800; font-size:12.5px; margin-bottom:9px}
+
+  footer.foot{border-top:1px solid var(--line); padding:20px 0 34px; font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px}
+  footer.foot strong{color:var(--ink); font-weight:750}
+
+  @media (max-width: 880px){
+    .grid{grid-template-columns:1fr}
+    .call{min-height:0}
+    .notes{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .hero{padding-top:24px}
+    .brand .sub{display:none}
+    .transcript{max-height:400px}
+    .m-progress{display:flex}
+  }
+  @media (max-width: 640px){
+    .wrap{padding:0 16px}
+    h1 .hl{white-space:normal}
+    h1{font-size:clamp(31px, 9vw, 44px)}
+    .brand{white-space:nowrap; gap:8px; font-size:14.5px}
+    header.top{gap:8px; padding-top:16px}
+    header.top .pill{font-size:11.5px; padding:6px 10px}
+    .steps{gap:5px}
+    .step{font-size:11.5px; padding:5px 9px}
+    .clock{font-size:18px}
+    .call{padding:16px 14px 12px}
+    .summary,.sms{padding:15px 14px}
+    .fields .row{grid-template-columns:76px 1fr}
+    .done-card{padding:20px 16px 18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">R</span>
+      <span>Refined HQ</span>
+      <span class="sep">/</span>
+      <span class="sub">after-hours phone assistant</span>
+    </div>
+    <span class="pill"><i></i>Free 30-second demo</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <p class="eyebrow">For plumbing &amp; HVAC teams · Arizona &amp; Texas</p>
+      <h1>It's 11:07 pm. A water heater is leaking in Phoenix. <span class="hl">Watch the call in 30 seconds.</span></h1>
+      <p class="lede">Press start. In this scripted demo the after-hours call is answered in about <strong>3 seconds</strong> — the assistant says it is an AI, asks to record, collects the details, marks the leak <strong>urgent</strong>, and previews the summary the owner or on-call tech receives.</p>
+      <div class="cta-row">
+        <button class="btn primary" id="startBtn" type="button">
+          <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path d="M2 1.8v12.4c0 .6.7 1 1.2.6l9.4-6.2c.5-.3.5-1 0-1.3L3.2 1.2C2.7.8 2 1.2 2 1.8Z" fill="currentColor"/></svg>
+          Start the 30-second demo
+        </button>
+        <label class="toggle" id="voiceLabel" title="Reads each line aloud with the browser&#39;s built-in speech. Voice mode runs longer than 30 seconds."><input type="checkbox" id="voiceToggle"> Play with browser voice (runs longer)</label>
+      </div>
+      <ul class="facts">
+        <li>Fictional caller &amp; sample company</li>
+        <li>No signup · no form · no analytics or cookies</li>
+        <li>Inbound calls only — no outbound or sales calls</li>
+      </ul>
+    </section>
+
+    <section class="stage" id="stage" hidden tabindex="-1" aria-label="Interactive call demo">
+      <div class="stage-top">
+        <div class="clock" aria-hidden="true"><span id="clock">00:00</span><small id="demoLen">/ 00:30 demo</small></div>
+        <div class="steps" id="steps" aria-label="Demo milestones">
+          <span class="step" data-step="1">AI disclosed</span>
+          <span class="step" data-step="2">Recording consent asked</span>
+          <span class="step" data-step="3">Urgent flagged</span>
+          <span class="step" data-step="4">Details collected</span>
+          <span class="step" data-step="5">Summary ready</span>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Demo controls">
+        <button type="button" class="chipbtn" id="stageVoiceBtn" aria-pressed="false">Voice: off</button>
+        <button type="button" class="chipbtn" id="restartBtn">Restart</button>
+        <button type="button" class="chipbtn" id="exitBtn">Exit demo</button>
+      </div>
+
+      <div class="m-progress" id="mProgress" aria-hidden="true"><b id="mProgressMain">Captured 0 / 5</b><span id="mProgressFlags">0 / 2 flags</span></div>
+
+      <div class="grid">
+        <article class="card call" aria-label="Sample phone call">
+          <div class="call-head">
+            <div class="ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            </div>
+            <div>
+              <div class="call-title">Incoming call · <span id="callerNum">(602) 555-0148</span></div>
+              <div class="call-sub">11:07 PM · Phoenix, AZ · after hours · <span id="callState">ringing…</span></div>
+            </div>
+            <span class="live" id="liveChip"><i></i><span id="liveTxt">On call</span></span>
+          </div>
+
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <ol class="transcript" id="transcript" aria-label="Call transcript"></ol>
+
+          <div class="call-foot">
+            <span class="speaker" id="speaker"><i></i><span id="speakerTxt">Ready</span></span>
+            <span>Scripted demo · not a live call</span>
+          </div>
+        </article>
+
+        <aside class="side" aria-label="Owner preview">
+          <div class="card summary">
+            <div class="card-k"><span>What the owner or on-call tech gets</span><span class="tag">Live preview</span></div>
+            <dl class="fields" id="fields">
+              <div class="row" data-field="caller"><dt>Caller</dt><dd>—</dd></div>
+              <div class="row" data-field="callback"><dt>Callback</dt><dd>—</dd></div>
+              <div class="row" data-field="address"><dt>Address</dt><dd>—</dd></div>
+              <div class="row" data-field="issue"><dt>Issue</dt><dd>—</dd></div>
+              <div class="row" data-field="safety"><dt>Safety</dt><dd>—</dd></div>
+              <div class="row" data-field="urgency"><dt>Urgency</dt><dd>—</dd></div>
+              <div class="row" data-field="request"><dt>Request</dt><dd>—</dd></div>
+            </dl>
+            <div class="summary-cta" id="summaryCta" hidden><a class="btn ghost small" href="https://refined-hq.github.io/contact/" rel="noopener" target="_blank">Contact Refined HQ</a></div>
+          </div>
+
+          <div class="card sms">
+            <div class="card-k"><span>Owner / on-call summary preview</span><span class="tag urgent">simulated · not sent</span></div>
+            <div class="mail-preview" aria-label="Sample email summary preview">
+              <div class="mail-head"><span>Email summary · pilot default</span><span class="tag">not sent</span></div>
+              <p class="mail-placeholder" id="mailPlaceholder">The written email summary appears here when the call ends.</p>
+              <div id="mailBody" hidden>
+                <div class="mail-subj">Subject: [URGENT] Water heater leaking — 123 E Sample St, Phoenix, AZ 85004</div>
+                <div class="mail-body">Caller: Dana R. · Callback: (602) 555-0148<br>Issue: Water heater tank leaking; water not shut off, still spreading<br>Safety: no gas smell; no water near outlets (caller-reported)<br>Urgency: URGENT · active leak · after hours<br>Request: emergency dispatch — tonight.</div>
+              </div>
+            </div>
+            <div class="sms-label"><span>SMS preview</span><span class="tag">optional · needs carrier registration</span></div>
+            <div class="phone" aria-label="Sample text message preview">
+              <div class="phone-top"><span>Refined HQ demo</span><span>11:08 PM</span></div>
+              <div class="msg">
+                <div class="sms-placeholder" id="smsPlaceholder">The SMS preview appears here when the call ends.</div>
+                <div class="bubble-sms" id="smsBubble"><b>[URGENT] Water heater leaking</b> — 123 E Sample St, Phoenix, AZ 85004
+Caller: Dana R. · Callback: (602) 555-0148
+Water heater tank leaking; water not shut off, still spreading.
+Safety: no gas smell; no water near outlets (caller-reported)
+Requested: emergency dispatch — tonight.
+<em>(Sample preview · not sent)</em></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="card done-card" id="done" hidden>
+        <h2 id="doneHead">A full intake call, shown in 30 seconds. No voicemail.</h2>
+        <p class="sub">That is the whole job: answer, disclose, ask consent, collect, flag, hand off. The owner or on-call tech calls back at (602) 555-0148.</p>
+        <ul class="stats">
+          <li id="statFirst"><b>~3 s</b><span>to the first AI reply (in this scripted demo)</span></li>
+          <li><b>5 fields</b><span>name · callback · address · issue · safety — no form</span></li>
+          <li><b>2 flags</b><span>urgent · dispatch requested</span></li>
+        </ul>
+        <div class="row">
+          <button class="btn primary" id="replayBtn" type="button">Run it again</button>
+          <a class="btn ghost" href="https://refined-hq.github.io/contact/" rel="noopener" target="_blank">Contact Refined HQ</a>
+          <span class="hint">Or scroll for what this demo is — and is not.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="About this demo">
+      <div class="note">
+        <span class="n">1</span>
+        <h3>A scripted preview, not a live call</h3>
+        <p>Every line is pre-written and plays in your browser. There is no phone number, no live AI model and no connection to any company. The caller, address and number are fictional. The service is in preparation; this page shows the planned call flow.</p>
+      </div>
+      <div class="note">
+        <span class="n">2</span>
+        <h3>What a handoff looks like</h3>
+        <p>The summary and text bubble show what the owner or on-call tech would receive. It never quotes a price, never promises an arrival time and never diagnoses the problem — it passes the facts along. Email summary is the pilot default; SMS is optional and needs carrier registration.</p>
+      </div>
+      <div class="note">
+        <span class="n">3</span>
+        <h3>Boundaries built in</h3>
+        <p>It says it is an AI assistant and asks permission before recording. It asks for the caller's name, callback number, service address and the problem, basic safety answers and whether someone is wanted tonight. Nothing on this page is submitted or stored.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="sr-only" id="srLive" aria-live="polite" role="status"></div>
+
+  <footer class="foot">
+    <span><strong>Refined HQ (리파인드)</strong> · Seoul · refinedhq.official@gmail.com</span>
+    <span>Demo only — no real calls, messages or cookies. · <a href="https://refined-hq.github.io/contact/" rel="noopener">Contact</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // ---------- demo script (fictional sample call) ----------
+  // who: 'ai' or 'caller' · at: seconds from start (voice mode ignores at and waits for speech)
+  // step: milestone chips to mark done · fill: summary fields to fill (applied after the line is spoken)
+  const SCRIPT = [
+    { at: 2.9,  who: 'ai',     step: [1, 2], fill: [],
+      text: "Sample Plumbing after-hours line. I'm an AI assistant. May I record this call?" },
+    { at: 5.6,  who: 'caller', fill: [],
+      text: "Yes. My water heater is leaking all over the garage." },
+    { at: 7.4,  who: 'ai',     fill: [],
+      text: "Have you been able to shut the water off?" },
+    { at: 8.8,  who: 'caller', fill: [],
+      text: "No, it's still spreading." },
+    { at: 9.9,  who: 'ai',     fill: [],
+      text: "Do you smell gas, or is water near an outlet?" },
+    { at: 11.4, who: 'caller', fill: ['safety'],
+      text: "No, neither." },
+    { at: 12.4, who: 'ai',     step: [3], fill: ['urgency'],
+      text: "I'll mark this urgent. What's your name?" },
+    { at: 14.0, who: 'caller', fill: ['caller'],
+      text: "Dana R." },
+    { at: 14.8, who: 'ai',     fill: [],
+      text: "Best callback number and service address?" },
+    { at: 16.5, who: 'caller', fill: ['callback', 'address'],
+      text: "602-555-0148, 123 E Sample St, Phoenix 85004." },
+    { at: 18.3, who: 'ai',     fill: [],
+      text: "Where is it leaking from?" },
+    { at: 19.3, who: 'caller', step: [4], fill: ['issue'],
+      text: "The tank, at the bottom." },
+    { at: 20.4, who: 'ai',     fill: [],
+      text: "Do you want someone out tonight?" },
+    { at: 21.6, who: 'caller', fill: ['request'],
+      text: "Yes, as soon as possible." },
+    { at: 22.8, who: 'ai',     fill: [],
+      text: "Read back: Dana, 602-555-0148, 123 E Sample St, Phoenix 85004 — tank leaking, spreading, you want someone out tonight. Correct?" },
+    { at: 25.9, who: 'caller', fill: [],
+      text: "Yes, that's right." },
+    { at: 26.8, who: 'ai',     fill: [],
+      text: "Thank you. I've sent this to the on-call technician. They have your number to call you back. Good night." }
+  ];
+
+  const FIELD_TEXT = {
+    caller:   { v: 'Dana R.', t: '' },
+    callback: { v: '(602) 555-0148', t: '' },
+    address:  { v: '123 E Sample St, Phoenix, AZ 85004', t: '' },
+    issue:    { v: 'Water heater tank leaking; water not shut off, still spreading', t: '' },
+    safety:   { v: 'No gas smell; no water near outlets (caller-reported)', t: '' },
+    urgency:  { v: 'URGENT · active leak · after hours', t: 'urgent-text' },
+    request:  { v: 'Emergency dispatch — tonight, ASAP', t: 'urgent-text' }
+  };
+  const DETAIL_KEYS = ['caller', 'callback', 'address', 'issue', 'safety'];
+  const FLAG_KEYS = ['urgency', 'request'];
+
+  const el = id => document.getElementById(id);
+  const hero = el('hero'), stage = el('stage'), done = el('done');
+  const transcript = el('transcript'), wave = el('wave'), clockEl = el('clock');
+  const speaker = el('speaker'), speakerTxt = el('speakerTxt'), callState = el('callState');
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const rows = {}; document.querySelectorAll('#fields .row').forEach(r => rows[r.dataset.field] = r);
+  const smsBubble = el('smsBubble'), smsPlaceholder = el('smsPlaceholder');
+  const mailPlaceholder = el('mailPlaceholder'), mailBody = el('mailBody');
+  const liveChip = el('liveChip'), liveTxt = el('liveTxt');
+  const voiceToggle = el('voiceToggle'), voiceLabel = el('voiceLabel');
+  const startBtn = el('startBtn'), replayBtn = el('replayBtn');
+  const stageVoiceBtn = el('stageVoiceBtn'), restartBtn = el('restartBtn'), exitBtn = el('exitBtn');
+  const demoLen = el('demoLen'), srLive = el('srLive');
+  const doneHead = el('doneHead'), statFirst = el('statFirst');
+  const summaryCard = document.querySelector('.summary'), summaryCta = el('summaryCta');
+  const mProgressMain = el('mProgressMain'), mProgressFlags = el('mProgressFlags');
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canSpeak = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
+  if (!canSpeak) { voiceLabel.style.display = 'none'; stageVoiceBtn.style.display = 'none'; }
+
+  let voiceOn = false;
+  let speechEndResolve = null;
+
+  function setVoiceUI(){
+    voiceToggle.checked = voiceOn;
+    stageVoiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+    stageVoiceBtn.textContent = voiceOn ? 'Voice: on' : 'Voice: off';
+    demoLen.textContent = voiceOn ? '/ voice mode · runs longer' : '/ 00:30 demo';
+  }
+  function cutSpeech(){
+    if (canSpeak) { try { speechSynthesis.cancel(); } catch(e){} }
+    if (speechEndResolve) { const r = speechEndResolve; speechEndResolve = null; r(); }
+  }
+  function toggleVoice(on){
+    voiceOn = !!on;
+    if (!voiceOn) cutSpeech();
+    setVoiceUI();
+    // Changing voice mid-playback restarts the demo from the top so timing and audio stay in sync.
+    if (!stage.hidden) play();
+  }
+  voiceToggle.addEventListener('change', () => toggleVoice(voiceToggle.checked));
+  stageVoiceBtn.addEventListener('click', () => toggleVoice(!voiceOn));
+  setVoiceUI();
+
+  // waveform bars
+  for (let i = 0; i < 30; i++) { const b = document.createElement('span'); b.style.animationDelay = (i * 41 % 430) + 'ms'; wave.appendChild(b); }
+
+  let runToken = 0;
+  let rafId = null;
+
+  function clockStr(sec){
+    sec = Math.max(0, sec);
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function updateProgress(){
+    const dc = DETAIL_KEYS.filter(k => rows[k].classList.contains('filled')).length;
+    const fc = FLAG_KEYS.filter(k => rows[k].classList.contains('filled')).length;
+    if (mProgressMain) mProgressMain.textContent = 'Captured ' + dc + ' / 5';
+    if (mProgressFlags) mProgressFlags.textContent = fc + ' / 2 flags';
+  }
+
+  function resetUI(){
+    runToken++;
+    cancelAnimationFrame(rafId);
+    cutSpeech();
+    transcript.innerHTML = '';
+    if (srLive) srLive.textContent = '';
+    wave.className = 'wave';
+    clockEl.textContent = '00:00';
+    speaker.className = 'speaker'; speakerTxt.textContent = 'Ready';
+    callState.textContent = 'ringing…';
+    steps.forEach(s => s.classList.remove('done'));
+    Object.keys(rows).forEach(k => {
+      rows[k].classList.remove('filled');
+      const dd = rows[k].querySelector('dd');
+      dd.textContent = '—'; dd.className = '';
+    });
+    if (summaryCta) summaryCta.hidden = true;
+    smsBubble.classList.remove('show');
+    if (smsPlaceholder) smsPlaceholder.style.display = '';
+    if (mailPlaceholder) mailPlaceholder.style.display = '';
+    if (mailBody) mailBody.hidden = true;
+    liveChip.classList.remove('done'); liveTxt.textContent = 'Ringing';
+    done.hidden = true;
+    if (doneHead) doneHead.textContent = 'A full intake call, shown in 30 seconds. No voicemail.';
+    if (statFirst) statFirst.hidden = false;
+    updateProgress();
+  }
+
+  function sleep(ms){ return new Promise(res => setTimeout(res, ms)); }
+
+  // Returns a Promise that resolves when the spoken line ends (or is cut).
+  function speakLine(who, text){
+    if (!voiceOn || !canSpeak) return Promise.resolve();
+    return new Promise((resolve) => {
+      let finished = false;
+      const fin = () => { if (finished) return; finished = true; if (speechEndResolve === fin) speechEndResolve = null; resolve(); };
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = who === 'ai' ? 1.02 : 1.0;
+        u.pitch = who === 'ai' ? 1.05 : 0.92;
+        u.onend = fin; u.onerror = fin;
+        speechEndResolve = fin;
+        speechSynthesis.speak(u);
+        setTimeout(fin, Math.max(5000, text.length * 95));
+      } catch(e) { fin(); }
+    });
+  }
+
+  function setSpeaker(who){
+    speaker.className = 'speaker ' + who;
+    speakerTxt.textContent = who === 'ai' ? 'AI assistant speaking' : 'Caller speaking';
+    wave.classList.add('on');
+    wave.classList.toggle('caller', who === 'caller');
+  }
+  function idleSpeaker(){
+    wave.classList.remove('on', 'caller');
+    speaker.className = 'speaker'; speakerTxt.textContent = 'Listening';
+  }
+
+  function addBubble(who){
+    const li = document.createElement('li');
+    li.className = 'line ' + who;
+    const whoEl = document.createElement('span'); whoEl.className = 'who';
+    whoEl.textContent = who === 'ai' ? 'AI assistant' : 'Caller';
+    const p = document.createElement('p'); p.className = 'bubble';
+    const span = document.createElement('span'); span.textContent = '';
+    const caret = document.createElement('span'); caret.className = 'caret';
+    p.appendChild(span); p.appendChild(caret);
+    li.appendChild(whoEl); li.appendChild(p);
+    transcript.appendChild(li);
+    transcript.scrollTop = transcript.scrollHeight;
+    return { span, caret };
+  }
+
+  function fillField(key){
+    const f = FIELD_TEXT[key]; if (!f) return;
+    const row = rows[key]; const dd = row.querySelector('dd');
+    dd.textContent = f.v; dd.className = f.t || '';
+    row.classList.add('filled');
+    updateProgress();
+  }
+
+  async function typeInto(node, text, perChar, token, instant){
+    if (instant) { node.span.textContent = text; transcript.scrollTop = transcript.scrollHeight; return token === runToken; }
+    for (let i = 0; i < text.length; i++){
+      if (token !== runToken) return false;
+      node.span.textContent += text[i];
+      if (i % 3 === 0) { await sleep(perChar * 3); transcript.scrollTop = transcript.scrollHeight; }
+    }
+    return token === runToken;
+  }
+
+  async function play(){
+    resetUI();
+    const token = runToken;
+    hero.style.display = 'none';
+    stage.hidden = false;
+    try { stage.focus({preventScroll: true}); } catch(e){}
+    stage.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+
+    const voice = voiceOn && canSpeak;
+    const t0 = performance.now();
+    const tick = () => {
+      if (token !== runToken) return;
+      const s = (performance.now() - t0) / 1000;
+      clockEl.textContent = clockStr(voice ? s : Math.min(30, s));
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    // ringing until the first AI line at 2.9 s (voice mode also waits for the 2.9 s mark)
+    await sleep(reduceMotion ? 60 : 420);
+    if (token !== runToken) return;
+    const firstWait = Math.max(0, 2900 - (performance.now() - t0));
+    if (firstWait > 0) await sleep(firstWait);
+    if (token !== runToken) return;
+
+    for (let idx = 0; idx < SCRIPT.length; idx++){
+      const line = SCRIPT[idx];
+      if (token !== runToken) return;
+
+      if (!voice) {
+        const waitMs = Math.max(0, line.at * 1000 - (performance.now() - t0));
+        if (waitMs > 0) await sleep(waitMs);
+      }
+      if (token !== runToken) return;
+
+      if (idx === 0) { callState.textContent = 'answered by AI assistant'; liveTxt.textContent = 'On call'; }
+      setSpeaker(line.who);
+      const spoken = voice ? speakLine(line.who, line.text) : Promise.resolve();
+
+      const { span, caret } = addBubble(line.who);
+      const perChar = line.who === 'ai' ? 22 : 25;
+      const ok = await typeInto({ span, caret }, line.text, perChar, token, reduceMotion);
+      if (!ok) return;
+      caret.remove();
+      srLive.textContent = (line.who === 'ai' ? 'AI assistant: ' : 'Caller: ') + line.text;
+      if (voice) await spoken;
+
+      // Fill and milestone only after the caller (or AI) has finished saying the line.
+      if (line.fill) line.fill.forEach(fillField);
+      if (line.step) line.step.forEach(n => { const s = steps.find(x => +x.dataset.step === n); if (s) s.classList.add('done'); });
+      idleSpeaker();
+      await sleep(voice ? 140 : 200);
+    }
+
+    if (token !== runToken) return;
+    if (!voice) {
+      const waitMs = Math.max(0, 29600 - (performance.now() - t0));
+      if (waitMs > 0) await sleep(waitMs);
+    }
+    if (token !== runToken) return;
+
+    if (!voice) clockEl.textContent = '00:30';
+    const s5 = steps.find(x => +x.dataset.step === 5); if (s5) s5.classList.add('done');
+    smsBubble.classList.add('show');
+    if (smsPlaceholder) smsPlaceholder.style.display = 'none';
+    if (mailPlaceholder) mailPlaceholder.style.display = 'none';
+    if (mailBody) mailBody.hidden = false;
+    if (summaryCta) summaryCta.hidden = false;
+    liveChip.classList.add('done'); liveTxt.textContent = 'Handed off';
+    callState.textContent = 'call ended · summary sent (simulated)';
+    speaker.className = 'speaker'; speakerTxt.textContent = 'Handed off to on-call tech';
+    if (voice) {
+      doneHead.textContent = 'Call handled. No voicemail.';
+      statFirst.hidden = true;
+    } else {
+      doneHead.textContent = 'A full intake call, shown in 30 seconds. No voicemail.';
+      statFirst.hidden = false;
+    }
+    done.hidden = false;
+    if (srLive) srLive.textContent = 'Demo complete. Summary ready: urgency flagged, dispatch requested.';
+
+    if (window.innerWidth <= 880) {
+      // On stacked mobile layout, stay on the summary preview instead of jumping to the end card.
+      if (summaryCard) summaryCard.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
+      await sleep(2200);
+    } else {
+      // let the owner preview (email + SMS) sit on screen for a moment before moving to the end card
+      await sleep(2600);
+      done.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'center'});
+    }
+  }
+
+  startBtn.addEventListener('click', play);
+  replayBtn.addEventListener('click', () => { window.scrollTo({top: stage.offsetTop - 20, behavior: reduceMotion ? 'auto' : 'smooth'}); setTimeout(play, reduceMotion ? 0 : 220); });
+  restartBtn.addEventListener('click', () => { window.scrollTo({top: stage.offsetTop - 20, behavior: reduceMotion ? 'auto' : 'smooth'}); play(); });
+  exitBtn.addEventListener('click', () => { resetUI(); stage.hidden = true; hero.style.display = ''; window.scrollTo({top: 0}); try { startBtn.focus({preventScroll: true}); } catch(e){} });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !stage.hidden) { resetUI(); stage.hidden = true; hero.style.display = ''; window.scrollTo({top: 0}); try { startBtn.focus({preventScroll: true}); } catch(e){} } });
+})();
+</script>
+</body>
+</html>
