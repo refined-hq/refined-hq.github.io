@@ -30,8 +30,9 @@
 ## 근거 자료
 
 - 근거: 표시광고법 제3조 / 전자상거래법 제21조(기만적 방법으로 소비자 유인 금지) / 추천·보증 등에 관한 표시·광고 심사지침
-- [공정위 보도자료(거짓 후기 광고 제재)](https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=43510)
-- [표시·광고의 공정화에 관한 법률](https://www.law.go.kr/법령/표시·광고의공정화에관한법률)
+- [연합뉴스 보도(빈 박스 거짓 후기 제재)](https://www.yna.co.kr/view/AKR20220625043100002)
+- [공정위 의결(좋은 후기 우선 노출·기만적 유인)](https://www.law.go.kr/LSW/ftcInfoP.do?ftcSeq=12313)
+- [공정위 보도자료(SNS 후기 광고 제재)](https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=43510)
 - [전자상거래법](https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률)
 
 ## 무료 3줄 체커 안내
